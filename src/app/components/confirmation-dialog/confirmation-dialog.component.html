@@ -1,0 +1,13 @@
+<div class="dialog">
+	<mat-dialog-content>
+		<p>
+			{{data}}
+		</p>
+	</mat-dialog-content>
+	<mat-dialog-actions align="center">
+		<button mat-raised-button color="primary" (click)="onConfirmClick()" tabindex="1">Áno</button>
+		<button mat-raised-button mat-dialog-close tabindex="-1">Nie</button>
+	</mat-dialog-actions>
+	<mat-icon><button mat-dialog-close class="button-close">close</button></mat-icon>
+
+</div>

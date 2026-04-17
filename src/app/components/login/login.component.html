@@ -1,0 +1,17 @@
+<mat-card>
+  <h2>Prihlásenie</h2>
+  <form [formGroup]="loginForm" (submit)="login()">
+    <mat-form-field appearance="outline">
+      <mat-label>E-mail</mat-label>
+      <input matInput type="email" formControlName="email">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Heslo</mat-label>
+      <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password">
+    </mat-form-field>
+    <mat-checkbox (input)="showPasswordFunction()">Zobraziť heslo</mat-checkbox>
+    <br>
+    <button mat-raised-button color="primary" [disabled]="loginInProcess || registrationInProcess">Prihlásiť</button>
+  </form>
+  <p class="buttonMessage" *ngIf="buttonMessage!==''">{{buttonMessage}}</p>
+</mat-card>

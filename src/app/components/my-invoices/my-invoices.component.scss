@@ -1,0 +1,109 @@
+:host {
+    --tableColor: floralwhite;
+    --paginatorFont: 15px;
+    --paddingLeft: 70px;
+}
+
+h2 {
+    padding-left: var(--paddingLeft);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-weight: bold;
+}
+
+tr[mat-row]:hover {
+    cursor: pointer;
+}
+
+.table {
+    padding-bottom: 10px;
+    margin-left: var(--paddingLeft);
+    width: fit-content;
+}
+
+table {
+    padding: 0;
+    margin: 0;
+    min-width: 700px;
+    width: calc(100vw - 150px);
+}
+
+.filter {
+    padding-left: var(--paddingLeft);
+    padding-bottom: 10px;
+    width: 500px;
+}
+
+.filterBadge {
+    padding-left: 5px;
+}
+
+:host ::ng-deep .mdc-data-table__table {
+    min-width: 700px;
+    width: calc(100vw - 150px);
+}
+
+:host ::ng-deep .mat-mdc-header-cell,
+.mat-mdc-cell {
+    font-size: 16px;
+    height: 60px;
+    min-width: 100px;
+    max-width: 200px;
+}
+
+mat-paginator {
+    padding-top: 10px;
+}
+
+tr {
+    background-color: var(--tableColor);
+}
+
+:host ::ng-deep .mat-elevation-z8 {
+    background-color: var(--tableColor);
+}
+
+:host ::ng-deep .mat-mdc-paginator-container {
+    background-color: var(--tableColor);
+    justify-content: flex-start;
+    padding-left: var(--paddingLeft);
+}
+
+.mat-mdc-paginator {
+    background-color: var(--tableColor);
+    font-size: var(--paginatorFont);
+}
+
+:host ::ng-deep .mat-mdc-select-value {
+    font-size: var(--paginatorFont);
+}
+
+.showDelay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    ;
+}
+
+.showError {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    font-size: 2em;
+    font-weight: bold;
+    color: red;
+}
+
+@media only screen and (max-width: 880px) {
+    :host {
+        --paddingLeft: 20px;
+    }
+}
+
+@media only screen and (max-width: 599px) {
+    .filter {
+        width: 250px;
+    }
+}

@@ -1,0 +1,247 @@
+<div class="component-header">
+    <h2>Verzia pre tlač</h2>
+    <button mat-raised-button color="primary" (click)="printPage()">Tlačiť</button>
+</div>
+
+<div>
+    <div>
+
+        <div class="grid-container">
+            <div class="print-grid1">
+
+                <div>
+
+                    <div id="invoice_header">
+                        <span id="invoice_title">
+                            <h1 class="bold">Faktúra</h1>
+                        </span>
+                        <div id="invoice_number"><span id="invoice_number_title"
+                                *ngIf="invoice.invoice_number!==null && invoice.invoice_number!==''">číslo: </span><span
+                                id="invoice_number_content" class="bold">{{invoice.invoice_number}}</span>
+                        </div>
+                    </div>
+
+
+                    <div id="dates">
+                        <div id="delivery_date" *ngIf="invoice.delivery_date!==null">
+                            <span>Dátum dodania: </span>
+                            <span>{{invoice.delivery_date | date :'d. M. y'}}</span>
+                        </div>
+
+                        <div id="issue_date" *ngIf="invoice.issue_date!==null">
+                            <span>Dátum vystavenia: </span>
+                            <span>{{invoice.issue_date | date :'d. M. y'}}</span>
+                        </div>
+
+                        <div id="due_date" *ngIf="invoice.due_date!==null">
+                            <span>Dátum splatnosti: </span>
+                            <span>{{invoice.due_date | date :'d. M. y'}}</span>
+                        </div>
+                    </div>
+
+                    <div class="invoice_custom" *ngFor="let item of invoice.invoice_custom">
+                        <div class="invoice_custom_name">{{item.invoice_custom_name}} </div>
+
+                        <div class="invoice_custom_content">{{item.invoice_custom_content}}</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="print-grid2">
+
+                <div>
+
+                    <div>
+                        <span class="bold">Dodávateľ</span>
+                    </div>
+
+                    <div>
+                        <!-- <span>Názov dodávateľa</span> -->
+                        <span>{{invoice.supplier}}</span>
+                    </div>
+
+                    <div>
+                        <!-- <span>Ulica a číslo</span> -->
+                        <span>{{invoice.supplier_street}}</span>
+                    </div>
+
+                    <div>
+                        <!-- <span>PSČ</span> -->
+                        <span>{{invoice.supplier_postal}}</span>
+                    </div>
+
+                    <div>
+                        <!-- <span>Obec</span> -->
+                        <span>{{invoice.supplier_city}}</span>
+                    </div>
+
+                    <div *ngIf="invoice.supplier_country!==null && invoice.supplier_country!==''">
+                        <!-- <span>Štát</span> -->
+                        <span>{{invoice.supplier_country}}</span>
+                    </div>
+
+                    <div>
+                        <span *ngIf="invoice.supplier_number!==null && invoice.supplier_number!==''">IČO: </span>
+                        <span>{{invoice.supplier_number}}</span>
+                    </div>
+
+                    <div>
+                        <span *ngIf="!vat">Neplatca DPH</span>
+                    </div>
+
+                    <div *ngIf="vat">
+                        <span *ngIf="invoice.supplier_number!==null && invoice.supplier_number!==''">IČ DPH: </span>
+                        <span>{{invoice.supplier_vat_number}}</span>
+                    </div>
+
+                    <div *ngIf="invoice.supplier_iban!==null && invoice.supplier_iban!==''">
+                        <span>IBAN: </span>
+                        <span>{{invoice.supplier_iban}}</span>
+                    </div>
+
+                    <div *ngIf="invoice.supplier_symbol!==null && invoice.supplier_symbol!==''">
+                        <span>Variabilný symbol: </span>
+                        <span>{{invoice.supplier_symbol}}</span>
+                    </div>
+
+                    <div class="supplier_custom" *ngFor="let item of invoice.supplier_custom">
+                        <div class="supplier_custom_name">{{item.supplier_custom_name}} </div>
+
+                        <div class="supplier_custom_content">{{item.supplier_custom_content}}</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="print-grid3">
+
+                <div>
+
+                    <div>
+                        <span class="bold">Odberateľ: </span>
+                    </div>
+
+                    <div>
+                        <!-- <span>Názov odberateľa</span> -->
+                        <span>{{invoice.client}}</span>
+                    </div>
+
+                    <div>
+                        <!-- <span>Ulica a číslo</span> -->
+                        <span>{{invoice.client_street}}</span>
+                    </div>
+
+                    <div>
+                        <!-- <span>PSČ</span> -->
+                        <span>{{invoice.client_postal}}</span>
+                    </div>
+
+                    <div>
+                        <!-- <span>Obec</span> -->
+                        <span>{{invoice.client_city}}</span>
+                    </div>
+
+                    <div *ngIf="invoice.client_country!==null && invoice.client_country!==''">
+                        <!-- <span>Štát</span> -->
+                        <span>{{invoice.client_country}}</span>
+                    </div>
+
+                    <div *ngIf="invoice.client_number!==null && invoice.client_number!==''">
+                        <span>IČO: </span>
+                        <span>{{invoice.client_number}}</span>
+                    </div>
+
+                    <div class="client_custom" *ngFor="let item of invoice.client_custom">
+                        <div class="client_custom_name">{{item.client_custom_name}} </div>
+
+                        <div class="client_custom_content">{{item.client_custom_content}}</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="print-grid4">
+
+                <h3 class="bold">Fakturujeme Vám:</h3>
+
+                <div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Názov a popis položky</th>
+                                <th>Je&shy;dno&shy;tka</th>
+                                <th>Mno&shy;žstvo</th>
+                                <th>{{vat ? "Cena bez DPH za jednotku v €" : "Cena za jednotku v €"}}</th>
+                                <th>{{vat ? "Cena bez DPH za položku v €" : "Cena za položku v €"}}</th>
+                                <th *ngIf="vat">DPH v %</th>
+                                <th *ngIf="vat">Cena s DPH za položku v €</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let service of invoice.services">
+
+                                <td>
+                                    <span>
+                                        {{service.services_item}} </span>
+                                </td>
+                                <td>
+                                    <span>
+                                        {{service.services_unit}} </span>
+                                </td>
+                                <td>
+                                    <span>
+                                        {{service.services_quantity}} </span>
+                                </td>
+                                <td>
+                                    <span>
+                                        {{service.services_price}} </span>
+                                </td>
+                                <td>
+                                    <span>
+                                        {{service.services_amount}} </span>
+                                </td>
+                                <td *ngIf="vat">
+                                    <span>{{service.services_vat}}</span>
+                                </td>
+                                <td *ngIf="vat">
+                                    <span>{{service.services_price_vat}}</span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <div>
+                        <span class="bold">Suma na úhradu: </span>
+                        <span class="bold">{{invoice.total}} €</span>
+                    </div>
+
+                    <div class="services_custom" *ngFor="let item of invoice.services_custom">
+                        <div class="services_custom_name">{{item.services_custom_name}} </div>
+
+                        <div class="services_custom_content">{{item.services_custom_content}}</div>
+                    </div>
+
+                </div>
+
+                <div id="sign">
+                    <span>Podpis</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>

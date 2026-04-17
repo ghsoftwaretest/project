@@ -1,0 +1,20 @@
+<div class="dialog">
+    <mat-dialog-content>
+        <p>
+            <span *ngIf="intervalActive">
+                {{data[0]}}{{data[1] | async | date:'mm:ss'}}
+            </span>
+            <span *ngIf="!intervalActive">
+                {{data[2]}}
+            </span>
+        </p>
+    </mat-dialog-content>
+    <mat-dialog-actions align="center">
+        <button mat-raised-button color="primary" (click)="onConfirmClick()" tabindex="1"
+            *ngIf="intervalActive">Zrušiť</button>
+        <button mat-raised-button mat-dialog-close color="primary" tabindex="1" *ngIf="!intervalActive">Zrušiť</button>
+
+    </mat-dialog-actions>
+    <mat-icon><button mat-dialog-close class="button-close">close</button></mat-icon>
+
+</div>

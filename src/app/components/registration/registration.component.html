@@ -1,0 +1,22 @@
+<mat-card>
+  <h2>Registrácia</h2>
+  <form [formGroup]="registrationForm" (submit)="createUser()">
+    <mat-form-field appearance="outline">
+      <mat-label>E-mail</mat-label>
+      <input type="email" matInput formControlName="email">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Heslo</mat-label>
+      <input [type]="showPassword ? 'text' : 'password'" matInput formControlName="password">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Potvrdiť heslo</mat-label>
+      <input [type]="showPassword ? 'text' : 'password'" matInput formControlName="passwordConfirm">
+    </mat-form-field>
+    <mat-checkbox (input)="showPasswordFunction()">Zobraziť heslo</mat-checkbox>
+    <br>
+    <button mat-raised-button type="submit" color="primary"
+      [disabled]="registrationInProcess ||loginInProcess">Registrovať</button>
+  </form>
+  <p class="buttonMessage {{buttonMessageColor}}" *ngIf="buttonMessage!==''">{{buttonMessage}}</p>
+</mat-card>

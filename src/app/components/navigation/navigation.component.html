@@ -1,0 +1,53 @@
+<mat-toolbar>
+  <span class="title">FAKTURAČNÝ FORMULÁR</span>
+
+  <div class="menu-icon">
+    <button mat-icon-button [matMenuTriggerFor]="menu"><mat-icon>menu</mat-icon></button>
+    <mat-menu #menu="matMenu">
+      <div *ngIf="!isLoggedIn">
+        <button mat-menu-item routerLink="/">Domov</button>
+        <button mat-menu-item routerLink="/nova-faktura">Nová faktúra</button>
+      </div>
+      <div *ngIf="isLoggedIn">
+        <button mat-menu-item routerLink="/pouzivatel/moje-faktury">Moje faktúry</button>
+        <button mat-menu-item routerLink="/pouzivatel/nova-faktura">Nová faktúra</button>
+      </div>
+    </mat-menu>
+  </div>
+
+  <span class="a">
+    <span>
+      <a mat-button routerLink="/" *ngIf="!isLoggedIn">Domov</a>
+    </span>
+
+    <span>
+      <a mat-button routerLink="/pouzivatel/moje-faktury" *ngIf="isLoggedIn">Moje faktúry</a>
+    </span>
+    <span>
+      <a mat-button [routerLink]="isLoggedIn ? ['/pouzivatel/nova-faktura'] : ['/nova-faktura']">Nová faktúra</a>
+      <!-- <a mat-button *ngIf="isLoggedIn" routerLink="/pouzivatel/nova-faktura">Nová faktúra</a>
+        <a mat-button *ngIf="!isLoggedIn" routerLink="/nova-faktura">Nová faktúra</a> -->
+    </span>
+
+  </span>
+
+  <span class="example-spacer"></span>
+
+  <span class="user" *ngIf="isLoggedIn">
+    <span class="userEmail" matTooltip="Prihlásený používateľ: {{userEmail}}" [matTooltipDisabled]="isDisabled(user)"
+      #user>{{userEmail}}</span>
+    <app-logout (isNotLoggedIn)="isNotLoggedIn()"></app-logout>
+  </span>
+
+  <div class="menu-user" *ngIf="isLoggedIn">
+    <button mat-icon-button [matMenuTriggerFor]="userMenu"><mat-icon>more_vert</mat-icon></button>
+    <mat-menu #userMenu="matMenu">
+      <div>
+        <div mat-list-item class="menu-userEmail" matTooltip="Prihlásený používateľ: {{userEmail}}"
+          matTooltipPosition="before" [matTooltipDisabled]="isDisabled(userTooltip)" #userTooltip>{{userEmail}}</div>
+        <button mat-menu-item><app-logout *ngIf="isLoggedIn" (isNotLoggedIn)="isNotLoggedIn()"></app-logout></button>
+      </div>
+    </mat-menu>
+  </div>
+
+</mat-toolbar>

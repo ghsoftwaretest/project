@@ -1,0 +1,76 @@
+<h2>Moje faktúry<span matBadge="{{length}}" matBadgeOverlap="false" matBadgePosition="below after"></span></h2>
+
+<div>
+
+  <mat-form-field class="filter" appearance="outline">
+    <mat-label>Hľadať faktúry (zadajte hľadaný výraz)</mat-label>
+    <input type="text" matInput (input)="filterFunction($event)" #filter>
+  </mat-form-field>
+
+  <span class="filterBadge" matBadge="{{filterLength}}" matBadgeOverlap="false" matBadgePosition="below after"
+    *ngIf="(filter.value!=='')"></span>
+
+
+
+  <div class="table mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource" matSort matSortActive="created" matSortDirection="desc">
+
+      <ng-container matColumnDef="invoice_number">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Číslo faktúry</th>
+        <td mat-cell *matCellDef="let element" routerLink="/pouzivatel/moja-faktura" (click)="invoiceData(element)"
+          matTooltip="{{element.invoice_number}}" [matTooltipDisabled]="isDisabled(invoice_number)" #invoice_number>
+          {{element.invoice_number}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="supplier">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Dodávateľ</th>
+        <td mat-cell *matCellDef="let element" routerLink="/pouzivatel/moja-faktura" (click)="invoiceData(element)"
+          matTooltip="{{element.supplier}}" [matTooltipDisabled]="isDisabled(supplier)" #supplier>{{element.supplier}}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="client">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Odberateľ</th>
+        <td mat-cell *matCellDef="let element" routerLink="/pouzivatel/moja-faktura" (click)="invoiceData(element)"
+          matTooltip="{{element.client}}" [matTooltipDisabled]="isDisabled(client)" #client>{{element.client}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="total">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Suma na úhradu</th>
+        <td mat-cell *matCellDef="let element" routerLink="/pouzivatel/moja-faktura" (click)="invoiceData(element)"
+          matTooltip="{{element.total}}" [matTooltipDisabled]="isDisabled(total)" #total>{{element.total}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="created">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Vytvorená</th>
+        <td mat-cell *matCellDef="let element" routerLink="/pouzivatel/moja-faktura" (click)="invoiceData(element)"
+          matTooltip="{{element.created}}" [matTooltipDisabled]="isDisabled(created)" #created>{{element.created | date
+          : 'd. M. yyyy, H:mm:ss' : 'CEST'}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="updated">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Aktualizovaná</th>
+        <td mat-cell *matCellDef="let element" routerLink="/user/my-invoice" (click)="invoiceData(element)"
+          matTooltip="{{element.updated}}" [matTooltipDisabled]="isDisabled(updated)" #updated>{{element.updated | date
+          : 'd. M. yyyy, H:mm:ss' : 'CEST'}}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator [length]="length" [pageSize]="5" [pageSizeOptions]="[5,10,25]" showFirstLastButtons></mat-paginator>
+
+  </div>
+
+</div>
+
+<div *ngIf="showDelay" class="showDelay">
+  <mat-spinner></mat-spinner>
+</div>
+
+<div *ngIf="showError" class="showError">
+  <div>
+    Vyskytla sa chyba.
+  </div>
+</div>

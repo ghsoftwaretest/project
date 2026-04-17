@@ -1,0 +1,356 @@
+:host,
+* {
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    padding-left: 70px;
+    padding-top: 10px;
+}
+
+h2,
+h3 {
+    font-weight: bold;
+}
+
+.container {
+    min-width: 100%;
+    display: grid;
+    grid-template-areas:
+        'a a'
+        'b c'
+        'd d';
+    grid-template-columns: calc(50vw - 50px) calc(50vw - 50px);
+    margin: 0;
+    padding: 0;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .print-grid1,
+    .print-grid2,
+    .print-grid3,
+    .print-grid4 {
+        padding-left: 70px;
+        padding-top: 20px;
+    }
+
+    .print-grid1 {
+        grid-area: a;
+
+        .invoice-basic-form-field {
+            display: inline;
+            padding-right: 20px;
+        }
+
+        .invoice-basic-form-field:last-of-type {
+            padding-right: none;
+        }
+
+        mat-form-field {
+            width: 250px;
+        }
+    }
+
+    .print-grid2 {
+        grid-area: b;
+
+        mat-form-field {
+            padding-right: 20px;
+            width: 300px;
+        }
+
+        .radioGroup {
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-bottom: 30px;
+            padding-top: 10px;
+            width: 300px;
+        }
+
+        .radioGroupVat {
+            display: inline-block;
+            padding-top: 0;
+        }
+
+        .supplier_custom mat-form-field {
+            width: 250px;
+        }
+    }
+
+    .print-grid3 {
+        grid-area: c;
+
+        mat-form-field {
+            padding-right: 20px;
+            width: 300px;
+        }
+
+        .client_custom mat-form-field {
+            width: 250px;
+        }
+    }
+
+    .print-grid4 {
+        grid-area: d;
+
+        table {
+            width: 100%;
+        }
+
+        table.example-list {
+            table-layout: fixed;
+            margin-bottom: 22px;
+            border-collapse: separate;
+
+            input {
+                border-radius: 4px;
+                border: 1px solid rgba(0, 0, 0, 0.38);
+                padding: 16px 24px;
+                font-size: 16px;
+                color: #333;
+                width: 100px
+            }
+
+            th:first-of-type,
+            td:first-of-type {
+                width: 500px;
+
+                input {
+                    width: 100%;
+                    padding-right: 1px;
+                }
+            }
+
+            th,
+            td {
+                width: 100px;
+            }
+
+            input {
+                width: 100%
+            }
+
+            th {
+                padding-left: 10px;
+                padding-right: 10px;
+                font-weight: normal;
+                vertical-align: middle;
+                padding-bottom: 5px;
+                border: 1px solid rgba(0, 0, 0, 0.38);
+                border-radius: 4px;
+            }
+
+            .services-buttons {
+                display: inline-flex;
+                gap: 15px;
+                margin-left: 5px;
+
+                button {
+                    padding: 0;
+                }
+            }
+        }
+
+        .total {
+            width: 250px;
+        }
+
+        .miscellaneous {
+            width: 100%;
+        }
+    }
+
+    .invoice_custom,
+    .supplier_custom,
+    .client_custom,
+    .services_custom {
+        h5 {
+            font-size: 16px;
+            padding-left: 20px;
+        }
+
+        mat-form-field {
+            padding-right: 20px;
+            width: 250px;
+        }
+
+        .custom-buttons {
+            display: inline-flex;
+            gap: 15px;
+            margin-left: 5px;
+
+            button {
+                padding: 0;
+            }
+        }
+
+        mat-hint {
+            padding-left: 20px;
+            margin-bottom: 50px;
+        }
+    }
+
+}
+
+mat-hint {
+    padding-left: 70px;
+}
+
+.buttons {
+    padding-left: 70px;
+
+    button {
+        width: 200px;
+        margin-right: 20px;
+        margin-bottom: 20px;
+    }
+
+    button:last-of-type {
+        margin-right: none;
+    }
+}
+
+.filled {
+    input {
+        position: relative;
+        z-index: 2;
+    }
+
+    mat-datepicker-toggle {
+        position: relative;
+        z-index: 2;
+    }
+
+    textarea {
+        position: relative;
+        z-index: 2;
+    }
+
+    ::ng-deep {
+        .mdc-notched-outline__leading {
+            border-color: green;
+            background-color: honeydew;
+            z-index: 1;
+        }
+
+        .mdc-notched-outline__notch {
+            border-color: green;
+            background-color: honeydew;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mdc-notched-outline__trailing {
+            border-color: green;
+            background-color: honeydew;
+            z-index: 1;
+        }
+    }
+
+    mat-label {
+        position: relative;
+        z-index: 2;
+        background-image: linear-gradient(transparent, white, honeydew);
+    }
+}
+
+.filledInput {
+    border-color: green !important;
+    background-color: honeydew;
+}
+
+input {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+:host ::ng-deep .mat-mdc-input-element {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.buttonMessage {
+    padding-left: 70px;
+}
+
+.blue {
+    color: blue
+}
+
+.red {
+    color: red
+}
+
+
+input.ng-dirty.ng-invalid {
+    border-color: red !important;
+    background-color: mistyrose;
+}
+
+@media only screen and (max-width: 1440px) {
+    .container {
+        display: grid;
+        grid-template-areas:
+            'a'
+            'b'
+            'c'
+            'd';
+
+        .print-grid1 {
+            grid-area: a;
+        }
+
+        .print-grid2 {
+            grid-area: b;
+        }
+
+        .print-grid3 {
+            grid-area: c;
+        }
+
+        .print-grid4 {
+            grid-area: d;
+        }
+
+        grid-template-columns: 100%;
+    }
+}
+
+@media only screen and (max-width: 880px) {
+
+    h2,
+    .print-grid1,
+    .print-grid2,
+    .print-grid3,
+    .print-grid4,
+    .buttons,
+    .buttonMessage {
+        padding-left: 20px !important;
+    }
+
+    th:first-of-type {
+        width: 300px !important;
+    }
+}
+
+@media only screen and (max-width: 668px) {
+    .custom-buttons {
+        display: inline !important;
+        margin-bottom: 10px !important;
+
+        button {
+            margin-top: -10px;
+            margin-bottom: 10px;
+            margin-left: -10px;
+        }
+
+        button:nth-child(2) {
+            margin-left: 20px;
+        }
+    }
+}

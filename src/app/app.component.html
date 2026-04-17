@@ -1,0 +1,8 @@
+<div *ngIf="showDelay" class="spinner">
+    <mat-spinner></mat-spinner>
+</div>
+
+<div *ngIf="!showDelay">
+    <app-navigation [isLoggedIn]="isLoggedIn"></app-navigation>
+    <div class="routerOutlet"><router-outlet></router-outlet></div>
+</div>

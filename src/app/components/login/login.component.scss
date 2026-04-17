@@ -1,0 +1,23 @@
+mat-card {
+    padding: 20px;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+mat-form-field:last-of-type {
+    margin-bottom: -20px;
+}
+
+mat-checkbox {
+    padding-bottom: 20px;
+}
+
+button {
+    margin-bottom: 10px;
+}
+
+.buttonMessage {
+    color: red;
+}

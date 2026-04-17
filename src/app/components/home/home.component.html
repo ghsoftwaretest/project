@@ -1,0 +1,13 @@
+<div id="container">
+    <mat-card class="card-new-invoice">
+        <a mat-button class="new-invoice" routerLink="nova-faktura">
+            <h2>Pokračovať bez prihlásenia</h2>
+        </a>
+    </mat-card>
+    <app-login (buttonMessageDisplayed)="registration.buttonMessageFunction()"
+        (loginInProcessMessage)="registration.loginInProcess=true"
+        (loginProcessComplete)="registration.loginInProcess=false" #login></app-login>
+    <app-registration (buttonMessageDisplayed)="login.buttonMessageFunction()"
+        (registrationInProcessMessage)="login.registrationInProcess=true"
+        (registrationProcessComplete)="login.registrationInProcess=false" #registration></app-registration>
+</div>

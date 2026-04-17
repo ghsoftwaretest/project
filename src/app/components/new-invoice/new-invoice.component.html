@@ -1,0 +1,553 @@
+<h2>Nová faktúra</h2>
+<div>
+    <form [formGroup]="newInvoiceForm" (ngSubmit)="clickCreateInvoice ? updateInvoice() : createInvoice();">
+
+        <div class="container">
+            <div class="print-grid1">
+
+                <div>
+
+                    <h3>Základné údaje</h3>
+
+                    <div class="invoice-basic">
+                        <div class="invoice-basic-row">
+                            <div class="invoice-basic-form-field">
+                                <mat-form-field appearance="outline"
+                                    [ngClass]="{filled:newInvoiceForm.get('invoice_number')!.value!==null && newInvoiceForm.get('invoice_number')!.value!==''}">
+                                    <mat-label>Faktúra číslo</mat-label>
+                                    <input type="text" matInput formControlName="invoice_number"
+                                        (blur)="blurFunction($event)" matTooltip="{{invoice_number.value}}"
+                                        [matTooltipDisabled]="isDisabled(invoice_number)" #invoice_number>
+                                </mat-form-field>
+                            </div>
+                            <div class="invoice-basic-form-field">
+                                <mat-form-field appearance="outline"
+                                    [ngClass]="{filled:newInvoiceForm.get('delivery_date')!.value!==null, 'ng-invalid':delivery_date.value && !dateValidator(delivery_date.value)}">
+                                    <mat-label>Dátum dodania</mat-label>
+                                    <input matInput [matDatepicker]="picker1" formControlName="delivery_date"
+                                        (blur)="blurFunction($event)" matTooltip="{{delivery_date.value}}"
+                                        [matTooltipDisabled]="isDisabled(delivery_date)" #delivery_date>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker1></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                            <div class="invoice-basic-form-field">
+                                <mat-form-field appearance="outline"
+                                    [ngClass]="{filled:newInvoiceForm.get('issue_date')!.value!==null, 'ng-invalid':issue_date.value && !dateValidator(issue_date.value)}">
+                                    <mat-label>Dátum vystavenia</mat-label>
+                                    <input matInput [matDatepicker]="picker2" formControlName="issue_date"
+                                        (blur)="blurFunction($event)" matTooltip="{{issue_date.value}}"
+                                        [matTooltipDisabled]="isDisabled(issue_date)" #issue_date>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker2"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker2></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                            <div class="invoice-basic-form-field">
+                                <mat-form-field appearance="outline"
+                                    [ngClass]="{filled:newInvoiceForm.get('due_date')!.value!==null, 'ng-invalid':due_date.value && !dateValidator(due_date.value)}">
+                                    <mat-label>Dátum splatnosti</mat-label>
+                                    <input matInput [matDatepicker]="picker3" formControlName="due_date"
+                                        (blur)="blurFunction($event)" matTooltip="{{due_date.value}}"
+                                        [matTooltipDisabled]="isDisabled(due_date)" #due_date>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker3"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker3></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="invoice_custom">
+                        <h5><span matTooltip={{dragRowsText}}
+                                [matTooltipDisabled]="newInvoiceForm.get('invoice_custom')!.value.length===1">{{newInvoiceForm.get('invoice_custom')!.value.length>1
+                                ? "Vlastné polia*" : "Vlastné pole"}}</span></h5>
+
+
+                        <div formArrayName="invoice_custom" cdkDropList
+                            (cdkDropListDropped)="dropInvoiceCustom($event)">
+
+                            <div
+                                *ngFor="let invoice_custom_item of newInvoiceForm.controls.invoice_custom.controls;index as i">
+
+                                <div [formGroupName]="i" cdkDrag>
+
+
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:newInvoiceForm.get('invoice_custom')!.get(i.toString())!.get('invoice_custom_name')!.value!==null && newInvoiceForm.get('invoice_custom')!.get(i.toString())!.get('invoice_custom_name')!.value!==''}">
+                                        <mat-label>Názov</mat-label>
+                                        <input matInput type="text" formControlName="invoice_custom_name"
+                                            (blur)="blurFunction($event)" matTooltip="{{invoice_custom_name.value}}"
+                                            [matTooltipDisabled]="isDisabled(invoice_custom_name)" #invoice_custom_name>
+                                    </mat-form-field>
+
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:newInvoiceForm.get('invoice_custom')!.get(i.toString())!.get('invoice_custom_content')!.value!==null && newInvoiceForm.get('invoice_custom')!.get(i.toString())!.get('invoice_custom_content')!.value!==''}">
+                                        <mat-label>Obsah</mat-label>
+                                        <input matInput type="text" formControlName="invoice_custom_content"
+                                            (blur)="blurFunction($event)" matTooltip="{{invoice_custom_content.value}}"
+                                            [matTooltipDisabled]="isDisabled(invoice_custom_content)"
+                                            #invoice_custom_content>
+                                    </mat-form-field>
+
+                                    <div class="custom-buttons">
+                                        <button mat-raised-button color="warn" type="button"
+                                            (click)="removeInvoiceCustom(i)"
+                                            *ngIf="newInvoiceForm.get('invoice_custom')!.value.length>1">Odobrať</button>
+                                        <button mat-raised-button color="primary" type="button"
+                                            (click)="addInvoiceCustom()"
+                                            *ngIf="i===newInvoiceForm.get('invoice_custom')!.value.length-1">Pridať</button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="print-grid2">
+
+                <div>
+
+                    <h3>Dodávateľ</h3>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier')!.value!==null && newInvoiceForm.get('supplier')!.value!==''}">
+                        <mat-label>Názov dodávateľa</mat-label>
+                        <input type="text" matInput formControlName="supplier" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier.value}}" [matTooltipDisabled]="isDisabled(supplier)" #supplier>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier_street')!.value!==null && newInvoiceForm.get('supplier_street')!.value!==''}">
+                        <mat-label>Ulica a číslo</mat-label>
+                        <input type="text" matInput formControlName="supplier_street" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier_street.value}}" [matTooltipDisabled]="isDisabled(supplier_street)"
+                            #supplier_street>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier_postal')!.value!==null && newInvoiceForm.get('supplier_postal')!.value!==''}">
+                        <mat-label>PSČ</mat-label>
+                        <input type="text" matInput formControlName="supplier_postal" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier_postal.value}}" [matTooltipDisabled]="isDisabled(supplier_postal)"
+                            #supplier_postal>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier_city')!.value!==null && newInvoiceForm.get('supplier_city')!.value!==''}">
+                        <mat-label>Obec</mat-label>
+                        <input type="text" matInput formControlName="supplier_city" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier_city.value}}" [matTooltipDisabled]="isDisabled(supplier_city)"
+                            #supplier_city>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier_country')!.value!==null && newInvoiceForm.get('supplier_country')!.value!==''}">
+                        <mat-label>Štát</mat-label>
+                        <input type="text" matInput formControlName="supplier_country" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier_country.value}}" [matTooltipDisabled]="isDisabled(supplier_country)"
+                            #supplier_country>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier_number')!.value!==null && newInvoiceForm.get('supplier_number')!.value!==''}">
+                        <mat-label>IČO</mat-label>
+                        <input type="text" matInput formControlName="supplier_number" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier_number.value}}" [matTooltipDisabled]="isDisabled(supplier_number)"
+                            #supplier_number>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier_tax_number')!.value!==null && newInvoiceForm.get('supplier_tax_number')!.value!==''}">
+                        <mat-label>DIČ</mat-label>
+                        <input type="text" matInput formControlName="supplier_tax_number" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier_tax_number.value}}"
+                            [matTooltipDisabled]="isDisabled(supplier_tax_number)" #supplier_tax_number>
+                    </mat-form-field>
+
+                    <br>
+
+                    <div class="radioGroup" [ngClass]="{radioGroupVat:vat}">
+                        <mat-label>Platca DPH?</mat-label>
+                        <mat-radio-group aria-label="Select an option" formControlName="supplier_vat">
+                            <mat-radio-button [value]=false (input)="vat=false; totalFunction()">Nie</mat-radio-button>
+                            <mat-radio-button [value]=true (input)="vat=true; totalFunction()">Áno</mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+
+                    <mat-form-field *ngIf="vat" class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier_vat_number')!.value!==null && newInvoiceForm.get('supplier_vat_number')!.value!==''}">
+                        <mat-label>IČ DPH</mat-label>
+                        <input type="text" matInput formControlName="supplier_vat_number" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier_vat_number.value}}"
+                            [matTooltipDisabled]="isDisabled(supplier_vat_number)" #supplier_vat_number>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier_iban')!.value!==null && newInvoiceForm.get('supplier_iban')!.value!==''}">
+                        <mat-label>IBAN</mat-label>
+                        <input type="text" matInput formControlName="supplier_iban" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier_iban.value}}" [matTooltipDisabled]="isDisabled(supplier_iban)"
+                            #supplier_iban>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('supplier_symbol')!.value!==null && newInvoiceForm.get('supplier_symbol')!.value!==''}">
+                        <mat-label>Variabilný symbol</mat-label>
+                        <input type="text" matInput formControlName="supplier_symbol" (blur)="blurFunction($event)"
+                            matTooltip="{{supplier_symbol.value}}" [matTooltipDisabled]="isDisabled(supplier_symbol)"
+                            #supplier_symbol>
+                    </mat-form-field>
+
+                </div>
+
+                <div class="supplier_custom">
+                    <h5><span matTooltip={{dragRowsText}}
+                            [matTooltipDisabled]="newInvoiceForm.get('supplier_custom')!.value.length===1">{{newInvoiceForm.get('supplier_custom')!.value.length>1
+                            ? "Vlastné polia*" : "Vlastné pole"}}</span></h5>
+
+
+                    <div formArrayName="supplier_custom" cdkDropList (cdkDropListDropped)="dropSupplierCustom($event)">
+
+                        <div
+                            *ngFor="let supplier_custom_item of newInvoiceForm.controls.supplier_custom.controls;index as i">
+
+                            <div [formGroupName]="i" cdkDrag>
+
+
+                                <mat-form-field appearance="outline"
+                                    [ngClass]="{filled:supplier_custom_name.value!==null && supplier_custom_name.value!==''}">
+                                    <mat-label>Názov</mat-label>
+                                    <input matInput type="text" formControlName="supplier_custom_name"
+                                        (blur)="blurFunction($event)" matTooltip="{{supplier_custom_name.value}}"
+                                        [matTooltipDisabled]="isDisabled(supplier_custom_name)" #supplier_custom_name>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline"
+                                    [ngClass]="{filled:supplier_custom_content.value!==null && supplier_custom_content.value!==''}">
+                                    <mat-label>Obsah</mat-label>
+                                    <input matInput type="text" formControlName="supplier_custom_content"
+                                        (blur)="blurFunction($event)" matTooltip="{{supplier_custom_content.value}}"
+                                        [matTooltipDisabled]="isDisabled(supplier_custom_content)"
+                                        #supplier_custom_content>
+                                </mat-form-field>
+
+                                <div class="custom-buttons">
+                                    <button mat-raised-button color="warn" type="button"
+                                        (click)="removeSupplierCustom(i)"
+                                        *ngIf="newInvoiceForm.get('supplier_custom')!.value.length>1">Odobrať</button>
+                                    <button mat-raised-button color="primary" type="button"
+                                        (click)="addSupplierCustom()"
+                                        *ngIf="i===newInvoiceForm.get('supplier_custom')!.value.length-1">Pridať</button>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="print-grid3">
+
+                <h3>Odberateľ</h3>
+
+                <div>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('client')!.value!==null && newInvoiceForm.get('client')!.value!==''}">
+                        <mat-label>Názov odberateľa</mat-label>
+                        <input type="text" matInput formControlName="client" (blur)="blurFunction($event)"
+                            matTooltip="{{client.value}}" [matTooltipDisabled]="isDisabled(client)" #client>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('client_street')!.value!==null && newInvoiceForm.get('client_street')!.value!==''}">
+                        <mat-label>Ulica a číslo</mat-label>
+                        <input type="text" matInput formControlName="client_street" (blur)="blurFunction($event)"
+                            matTooltip="{{client_street.value}}" [matTooltipDisabled]="isDisabled(client_street)"
+                            #client_street>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('client_postal')!.value!==null && newInvoiceForm.get('client_postal')!.value!==''}">
+                        <mat-label>PSČ</mat-label>
+                        <input type="text" matInput formControlName="client_postal" (blur)="blurFunction($event)"
+                            matTooltip="{{client_postal.value}}" [matTooltipDisabled]="isDisabled(client_postal)"
+                            #client_postal>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('client_city')!.value!==null && newInvoiceForm.get('client_city')!.value!==''}">
+                        <mat-label>Obec</mat-label>
+                        <input type="text" matInput formControlName="client_city" (blur)="blurFunction($event)"
+                            matTooltip="{{client_city.value}}" [matTooltipDisabled]="isDisabled(client_city)"
+                            #client_city>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('client_country')!.value!==null && newInvoiceForm.get('client_country')!.value!==''}">
+                        <mat-label>Štát</mat-label>
+                        <input type="text" matInput formControlName="client_country" (blur)="blurFunction($event)"
+                            matTooltip="{{client_country.value}}" [matTooltipDisabled]="isDisabled(client_country)"
+                            #client_country>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('client_number')!.value!==null && newInvoiceForm.get('client_number')!.value!==''}">
+                        <mat-label>IČO</mat-label>
+                        <input type="text" matInput formControlName="client_number" (blur)="blurFunction($event)"
+                            matTooltip="{{client_number.value}}" [matTooltipDisabled]="isDisabled(client_number)"
+                            #client_number>
+                    </mat-form-field>
+
+                    <div class="client_custom">
+                        <h5><span matTooltip={{dragRowsText}}
+                                [matTooltipDisabled]="newInvoiceForm.get('client_custom')!.value.length===1">{{newInvoiceForm.get('client_custom')!.value.length>1
+                                ? "Vlastné polia*" : "Vlastné pole"}}</span></h5>
+
+
+                        <div formArrayName="client_custom" cdkDropList (cdkDropListDropped)="dropClientCustom($event)">
+
+                            <div
+                                *ngFor="let client_custom_item of newInvoiceForm.controls.client_custom.controls;index as i">
+
+                                <div [formGroupName]="i" cdkDrag>
+
+
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:client_custom_name.value!==null && client_custom_name.value!==''}">
+                                        <mat-label>Názov</mat-label>
+                                        <input matInput type="text" formControlName="client_custom_name"
+                                            (blur)="blurFunction($event)" matTooltip="{{client_custom_name.value}}"
+                                            [matTooltipDisabled]="isDisabled(client_custom_name)" #client_custom_name>
+                                    </mat-form-field>
+
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:client_custom_content.value!==null && client_custom_content.value!==''}">
+                                        <mat-label>Obsah</mat-label>
+                                        <input matInput type="text" formControlName="client_custom_content"
+                                            (blur)="blurFunction($event)" matTooltip="{{client_custom_content.value}}"
+                                            [matTooltipDisabled]="isDisabled(client_custom_content)"
+                                            #client_custom_content>
+                                    </mat-form-field>
+
+                                    <div class="custom-buttons">
+                                        <button mat-raised-button color="warn" type="button"
+                                            (click)="removeClientCustom(i)"
+                                            *ngIf="newInvoiceForm.get('client_custom')!.value.length>1">Odobrať</button>
+                                        <button mat-raised-button color="primary" type="button"
+                                            (click)="addClientCustom()"
+                                            *ngIf="i===newInvoiceForm.get('client_custom')!.value.length-1">Pridať</button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="print-grid4">
+
+                <h3><span matTooltip={{dragRowsText}}
+                        [matTooltipDisabled]="newInvoiceForm.get('services')!.value.length===1">Služby<span
+                            *ngIf="newInvoiceForm.get('services')!.value.length>1">*</span></span></h3>
+
+                <div>
+
+                    <table formArrayName="services" cdkDropList class="example-list"
+                        (cdkDropListDropped)="drop($event)">
+                        <thead>
+                            <tr>
+                                <th scope="col">Názov a popis položky</th>
+                                <th scope="col">Jednotka</th>
+                                <th scope="col">Množstvo</th>
+                                <th scope="col">{{vat ? "Cena bez DPH za jednotku v €" : "Cena za jednotku v €"}}</th>
+                                <th scope="col">{{vat ? "Cena bez DPH za položku v €" : "Cena za položku v €"}}</th>
+                                <th scope="col" *ngIf="vat">DPH v %</th>
+                                <th scope="col" *ngIf="vat">Cena s DPH za položku v €</th>
+
+                            </tr>
+                        </thead>
+                        <tbody class="example-box"
+                            *ngFor="let service of newInvoiceForm.controls.services.controls;index as i" cdkDrag>
+                            <tr [formGroupName]="i">
+                                <td>
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:newInvoiceForm.get('services')!.get(i.toString())!.get('services_item')!.value!==null && newInvoiceForm.get('services')!.get(i.toString())!.get('services_item')!.value!==''}"
+                                        subscriptSizing="dynamic">
+                                        <input matInput type="text" formControlName="services_item"
+                                            (blur)="blurFunction($event)" matTooltip="{{services_item.value}}"
+                                            [matTooltipDisabled]="isDisabled(services_item)" #services_item>
+                                    </mat-form-field>
+                                </td>
+                                <td>
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:newInvoiceForm.get('services')!.get(i.toString())!.get('services_unit')!.value!==null && newInvoiceForm.get('services')!.get(i.toString())!.get('services_unit')!.value!==''}"
+                                        subscriptSizing="dynamic">
+                                        <input matInput type="text" formControlName="services_unit"
+                                            (blur)="blurFunction($event)" matTooltip="{{services_unit.value}}"
+                                            [matTooltipDisabled]="isDisabled(services_unit)" #services_unit>
+                                    </mat-form-field>
+                                </td>
+                                <td>
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:newInvoiceForm.get('services')!.get(i.toString())!.get('services_quantity')!.value!==null && newInvoiceForm.get('services')!.get(i.toString())!.get('services_quantity')!.value!==''}"
+                                        subscriptSizing="dynamic">
+                                        <input matInput type="string" formControlName="services_quantity"
+                                            (blur)="blurFunction($event)" matTooltip="{{services_quantity.value}}"
+                                            [matTooltipDisabled]="isDisabled(services_quantity)" #services_quantity>
+                                    </mat-form-field>
+                                </td>
+                                <td>
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:newInvoiceForm.get('services')!.get(i.toString())!.get('services_price')!.value!==null && newInvoiceForm.get('services')!.get(i.toString())!.get('services_price')!.value!==''}"
+                                        subscriptSizing="dynamic">
+                                        <input matInput type="string" formControlName="services_price"
+                                            (blur)="blurFunction($event)" matTooltip="{{services_price.value}}"
+                                            [matTooltipDisabled]="isDisabled(services_price)" #services_price>
+                                    </mat-form-field>
+                                </td>
+                                <td>
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:newInvoiceForm.get('services')!.get(i.toString())!.get('services_amount')!.value!==null && newInvoiceForm.get('services')!.get(i.toString())!.get('services_amount')!.value!==''}"
+                                        subscriptSizing="dynamic">
+                                        <input matInput type="string" formControlName="services_amount"
+                                            (blur)="blurFunction($event)" matTooltip="{{services_amount.value}}"
+                                            [matTooltipDisabled]="isDisabled(services_amount)" #services_amount
+                                            readonly>
+                                    </mat-form-field>
+                                </td>
+                                <td *ngIf="vat">
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:newInvoiceForm.get('services')!.get(i.toString())!.get('services_vat')!.value!==null && newInvoiceForm.get('services')!.get(i.toString())!.get('services_vat')!.value!==''}"
+                                        subscriptSizing="dynamic">
+                                        <input matInput type="string" formControlName="services_vat"
+                                            (blur)="blurFunction($event)" matTooltip="{{services_vat.value}}"
+                                            [matTooltipDisabled]="isDisabled(services_vat)" #services_vat>
+                                    </mat-form-field>
+
+                                </td>
+                                <td *ngIf="vat">
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:newInvoiceForm.get('services')!.get(i.toString())!.get('services_price_vat')!.value!==null && newInvoiceForm.get('services')!.get(i.toString())!.get('services_price_vat')!.value!==''}"
+                                        subscriptSizing="dynamic">
+                                        <input matInput type="string" formControlName="services_price_vat"
+                                            (blur)="blurFunction($event)" matTooltip="{{services_price_vat.value}}"
+                                            [matTooltipDisabled]="isDisabled(services_price_vat)" #services_price_vat
+                                            readonly>
+                                    </mat-form-field>
+                                </td>
+
+                                <td>
+                                    <div class="services-buttons">
+                                        <button type="button" mat-raised-button color="warn"
+                                            (click)="removeServices(i);totalFunction()"
+                                            *ngIf="newInvoiceForm.get('services')!.value.length>1">Odobrať</button>
+                                        <button type="button" mat-raised-button color="primary"
+                                            (click)="addServices();valueChangesFunction(i+1)"
+                                            *ngIf="i===newInvoiceForm.get('services')!.value.length-1">Pridať</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <mat-form-field class="total example-full-width" appearance="outline"
+                        [ngClass]="{filled:newInvoiceForm.get('total')!.value!==null && newInvoiceForm.get('total')!.value!==''}">
+                        <mat-label>Suma na úhradu</mat-label>
+                        <input type="text" matInput formControlName="total" (blur)="blurFunction($event)"
+                            matTooltip="{{total.value}}" #total [matTooltipDisabled]="isDisabled(total)" readonly>
+                    </mat-form-field>
+
+                    <div class="services_custom">
+                        <h5><span matTooltip={{dragRowsText}}
+                                [matTooltipDisabled]="newInvoiceForm.get('invoice_custom')!.value.length===1">{{newInvoiceForm.get('services_custom')!.value.length>1
+                                ? "Vlastné polia*" : "Vlastné pole"}}</span></h5>
+
+
+                        <div formArrayName="services_custom" cdkDropList
+                            (cdkDropListDropped)="dropServicesCustom($event)">
+
+                            <div
+                                *ngFor="let services_custom_item of newInvoiceForm.controls.services_custom.controls;index as i">
+
+                                <div [formGroupName]="i" cdkDrag>
+
+
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:services_custom_name.value!==null && services_custom_name.value!==''}">
+                                        <mat-label>Názov</mat-label>
+                                        <input matInput type="text" formControlName="services_custom_name"
+                                            (blur)="blurFunction($event)" matTooltip="{{services_custom_name.value}}"
+                                            [matTooltipDisabled]="isDisabled(services_custom_name)"
+                                            #services_custom_name>
+                                    </mat-form-field>
+
+                                    <mat-form-field appearance="outline"
+                                        [ngClass]="{filled:services_custom_content.value!==null && services_custom_content.value!==''}">
+                                        <mat-label>Obsah</mat-label>
+                                        <input matInput type="text" formControlName="services_custom_content"
+                                            (blur)="blurFunction($event)" matTooltip="{{services_custom_content.value}}"
+                                            [matTooltipDisabled]="isDisabled(services_custom_content)"
+                                            #services_custom_content>
+                                    </mat-form-field>
+
+                                    <div class="custom-buttons">
+                                        <button mat-raised-button color="warn" type="button"
+                                            (click)="removeServicesCustom(i)"
+                                            *ngIf="newInvoiceForm.get('services_custom')!.value.length>1">Odobrať</button>
+                                        <button mat-raised-button color="primary" type="button"
+                                            (click)="addServicesCustom()"
+                                            *ngIf="i===newInvoiceForm.get('services_custom')!.value.length-1">Pridať</button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <mat-hint
+                *ngIf="newInvoiceForm.get('invoice_custom')!.value.length>1 || newInvoiceForm.get('supplier_custom')!.value.length>1 || newInvoiceForm.get('client_custom')!.value.length>1 || newInvoiceForm.get('services')!.value.length>1 || newInvoiceForm.get('services_custom')!.value.length>1">*{{dragRowsText}}</mat-hint>
+        </div>
+
+        <p class="buttonMessage {{buttonMessageColor}}">{{buttonMessage}}&nbsp;</p>
+
+        <div class="buttons">
+            <button mat-raised-button color="primary" type="submit" *ngIf="isLoggedIn">{{clickCreateInvoice ?
+                "Aktualizovať" :
+                "Uložiť"}}</button>
+
+            <button mat-raised-button type="button" color="primary" (click)="printPage()"
+                style="background-color:green">Tlačiť</button>
+
+            <button mat-raised-button color="warn" type="button" (click)="confirmResetButton()">Vyčistiť
+                formulár</button>
+
+            <button mat-raised-button type="button" color="warn" *ngIf="clickCreateInvoice"
+                (click)="confirmDeleteInvoice();">Vymazať</button>
+        </div>
+
+    </form>
+</div>
